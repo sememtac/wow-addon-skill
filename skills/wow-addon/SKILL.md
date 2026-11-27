@@ -146,15 +146,25 @@ Only with the user's go-ahead (after their in-game check, or their explicit OK).
 1. `CHANGELOG.md`: a `## X.Y.Z` section at the top, written for players - what changed, fixes as
    "Fixed: ...". Semver: fixes bump the patch, features the minor.
 2. Tests pass; commit; `git push origin main`; wait for that run to pass.
-3. `git tag -a vX.Y.Z -m "<Title> X.Y.Z"` and `git push origin vX.Y.Z`.
-4. Watch the release run: its log shows the zip and CurseForge's "Success!"
+3. **Dry-run the packager** before the first tag, and whenever `.pkgmeta` or the files changed - the same
+   script CI runs, without the upload or the zip (Git Bash has no `zip`), from the repo root:
+   `gh api -H "Accept: application/vnd.github.raw" "repos/BigWigsMods/packager/contents/release.sh?ref=v2" > <temp>/release.sh`,
+   then `bash <temp>/release.sh -d -z -l -t "$PWD" -r "$PWD/.release"`. Its "Copying / Ignoring" lines and
+   `.release/<Name>/` show exactly what will ship; delete `.release/` afterwards. It leaves out files git
+   doesn't track yet (CI never sees them either), so commit or `git add` new files first.
+4. `git tag -a vX.Y.Z -m "<Title> X.Y.Z"` and `git push origin vX.Y.Z`. The tag name sets the release type:
+   one containing `beta` (`v1.1.0-beta1`) becomes a Beta file on CurseForge and a GitHub pre-release, `alpha`
+   likewise; anything else is a Release. GitHub's `/releases/latest` link skips pre-releases.
+5. Watch the release run: its log shows the zip and CurseForge's "Success!"
    (`gh run view <id> --log | grep -E "Uploading|Success"`), and `gh release view vX.Y.Z` lists the zip.
    Skim the packager's "Copying / Ignoring" lines: tests, README and `media/listing` must be ignored.
-5. Install the release into the game (`install.py <projectsDir>/<Name> --version vX.Y.Z`) so the user runs
+6. Install the release into the game (`install.py <projectsDir>/<Name> --version vX.Y.Z`) so the user runs
    what players get.
-6. If features changed, update `media/listing/curseforge-description.html` and put it on the clipboard
+7. If features changed, update `media/listing/curseforge-description.html` and put it on the clipboard
    (below) - the pipeline uploads files and the changelog, never the description.
-7. New CurseForge files are "Under Review" for a while before players see them.
+8. New CurseForge files are "Under Review" for a while before players see them. A new project isn't public
+   until a moderator approves it (its page shows 404 until then); the URL's slug, for the README, is in the
+   author console's Project Page link (`https://authors.curseforge.com/#/projects/<id>`).
 
 ## Texts for CurseForge (rich text)
 
