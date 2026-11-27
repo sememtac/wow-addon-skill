@@ -51,6 +51,7 @@ the `WOW_ADDON_CONFIG` environment variable points):
 | projectsDir | where your addon projects live |
 | gameDir | the game flavour's folder, e.g. `C:/Program Files (x86)/World of Warcraft/_forever_` |
 | interface | `16001` for WoW: Forever; your flavour's number otherwise |
+| donationUrl | optional, e.g. your Ko-fi page: new CurseForge descriptions end with "Buy me a coffee" and the link |
 
 ## Using it
 

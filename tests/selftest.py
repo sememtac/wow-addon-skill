@@ -82,6 +82,15 @@ def main():
         check(mode.startswith("100755"), "tests/run.sh committed executable")
         r = run(py + [os.path.join(SCRIPTS, "new_addon.py"), "--name", "SelfTest", "--title", "x", "--notes", "x"], env=env)
         check(r.returncode != 0 and "already exists" in (r.stdout + r.stderr), "an existing folder is refused")
+        listing = os.path.join("media", "listing", "curseforge-description.html")
+        plain = open(os.path.join(addon, listing), encoding="utf-8").read()
+        run(py + [os.path.join(SCRIPTS, "config.py"), "set", "donationUrl=https://ko-fi.com/test"], env=env)
+        r = run(py + [os.path.join(SCRIPTS, "new_addon.py"), "--name", "SelfTestTip", "--title", "x", "--notes", "x",
+                      "--no-git"], env=env)
+        tip = open(os.path.join(projects, "SelfTestTip", listing), encoding="utf-8").read()
+        check("Buy me a coffee" not in plain and plain.endswith("</ul>\n")
+              and tip.endswith('<h3>Buy me a coffee</h3>\n<p><a href="https://ko-fi.com/test">ko-fi.com/test</a></p>\n'),
+              "the description ends with the donation link only when the settings have one")
 
         # The addon's own tests.
         lua = lua_runner()

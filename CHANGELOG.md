@@ -1,5 +1,12 @@
 # WoW Addon Workflow
 
+## 1.2.0
+
+- New optional setting `donationUrl` (a Ko-fi page, say): a new addon's CurseForge description ends with
+  "Buy me a coffee" and the link.
+- CurseForge's description editor adds `rel="nofollow"` to links and drops table attributes when it saves;
+  its own styles draw the tables, so they look the same.
+
 ## 1.1.0
 
 - Releasing: dry-run the packager locally before the first tag (and after changing `.pkgmeta` or the

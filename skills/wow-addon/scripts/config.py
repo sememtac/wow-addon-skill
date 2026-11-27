@@ -19,6 +19,7 @@ FIELDS = {
     "gameDir": (True, None, "the game flavour's folder, the one holding Interface and WTF (e.g. .../_forever_)"),
     "interface": (False, "16001", "the TOC's ## Interface number (16001 = WoW: Forever)"),
     "uiSourceDir": (False, "", "optional clone of Blizzard's UI source for this flavour (Gethe/wow-ui-source)"),
+    "donationUrl": (False, "", "optional donation page (Ko-fi, ...) linked at the end of the CurseForge description"),
 }
 
 

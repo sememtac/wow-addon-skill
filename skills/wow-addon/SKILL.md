@@ -28,6 +28,7 @@ If something required is missing, ask the user for it and save it with `config.p
 | `gameDir` | the game flavour's folder, the one holding `Interface` and `WTF` (e.g. `.../World of Warcraft/_forever_`) | ask; check `Interface/AddOns` is inside |
 | `interface` | the TOC's `## Interface` (default 16001, WoW: Forever) | other flavours: the client's current Interface number |
 | `uiSourceDir` | optional clone of Blizzard's UI source (github.com/Gethe/wow-ui-source, the flavour's branch) | offer to clone it outside the game folder |
+| `donationUrl` | optional donation page (Ko-fi, ...), linked under "Buy me a coffee" at the end of each CurseForge description | ask whether they take donations |
 
 Tools the workflow uses: git, the GitHub CLI `gh` (logged in), Python 3, and LuaJIT for the tests -
 `luajit`, or Neovim's built-in one (`nvim -l`). The two clipboard scripts are Windows PowerShell; on macOS
@@ -175,7 +176,11 @@ reaches CurseForge by paste:
   `<code>`, `<table>`, `<img>`, `<a>`), no `<html>`/`<body>`, styles or scripts. Shape: a screenshot or
   banner (`https://raw.githubusercontent.com/<owner>/<Name>/main/media/listing/<file>`, pushed first), a bold
   one-line pitch and two sentences, the video link if any, then **What it does**, **How to use it**,
-  **Options**, **Notes** (limits, what it won't do and why), **Links** (source, issues).
+  **Options**, **Notes** (limits, what it won't do and why), **Links** (source, issues), and last
+  **Buy me a coffee** with the `donationUrl` link when the settings have one - the address as the link's
+  text, the same footer on every addon.
+- Saving in CurseForge's editor adds `rel="nofollow"` to links (they open through its "leave CurseForge"
+  page) and drops table attributes such as `border`; its own styles draw the tables, so they look the same.
 - Put it on the clipboard as rich text:
   `powershell -NoProfile -ExecutionPolicy Bypass -File <skill>/scripts/clip_html.ps1 -Path media/listing/curseforge-description.html`
   and tell the user: in the project's Description editor, select all, Ctrl+V.

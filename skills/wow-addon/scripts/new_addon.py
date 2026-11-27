@@ -5,7 +5,7 @@ author identity from the settings (config.py) and a first commit.
         [--sv FPSKnifeDB] [--root DIR] [--trailer "Co-Authored-By: ..."] [--no-git]
 
 Placeholders filled in the templates: {{NAME}} {{TITLE}} {{NOTES}} {{SLASH}} {{SLASHKEY}} {{SV}} {{YEAR}}
-{{AUTHOR}} {{OWNER}} {{INTERFACE}}; __NAME__ / __LOWER__ in file names."""
+{{AUTHOR}} {{OWNER}} {{INTERFACE}} {{DONATION}}; __NAME__ / __LOWER__ in file names."""
 import argparse
 import datetime
 import os
@@ -39,6 +39,15 @@ def placeholder_icon(path, size=64):
         f.write(header + bytes(pixels))
 
 
+def donation_html(url):
+    """The description's last section when the settings have a donation page; nothing otherwise. The link
+    text is the address itself, so it reads right wherever CurseForge shows it."""
+    if not url:
+        return ""
+    shown = re.sub(r"^https?://(www\.)?", "", url).rstrip("/")
+    return f'\n<h3>Buy me a coffee</h3>\n<p><a href="{url}">{shown}</a></p>\n'
+
+
 def git(cwd, *args):
     subprocess.run(["git", *args], cwd=cwd, check=True)
 
@@ -67,7 +76,7 @@ def main():
         "NAME": a.name, "TITLE": a.title, "NOTES": a.notes, "SLASH": slash,
         "SLASHKEY": re.sub(r"[^A-Z0-9]", "", a.name.upper()), "SV": a.sv or a.name + "DB",
         "YEAR": str(datetime.date.today().year), "AUTHOR": settings["author"], "OWNER": settings["githubOwner"],
-        "INTERFACE": settings["interface"],
+        "INTERFACE": settings["interface"], "DONATION": donation_html(settings["donationUrl"]),
     }
     target = os.path.join(root, a.name)
     if os.path.isdir(target) and os.listdir(target):

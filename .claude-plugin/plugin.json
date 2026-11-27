@@ -1,7 +1,7 @@
 {
   "name": "wow-addon",
   "displayName": "WoW Addon Workflow",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Make and publish World of Warcraft addons with Claude Code: scaffold, tests, install into the game, tag-to-release on GitHub and CurseForge, rich-text CurseForge descriptions, and the taint rules of WoW: Forever's controller UI.",
   "author": {
     "name": "Catmemes",
