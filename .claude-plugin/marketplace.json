@@ -1,0 +1,17 @@
+{
+  "name": "wow-addon-skill",
+  "description": "A Claude Code workflow for making and publishing World of Warcraft addons.",
+  "owner": {
+    "name": "Catmemes",
+    "url": "https://github.com/sememtac"
+  },
+  "plugins": [
+    {
+      "name": "wow-addon",
+      "source": "./",
+      "description": "Make and publish World of Warcraft addons: scaffold, tests, install, GitHub + CurseForge releases, CurseForge texts.",
+      "category": "development",
+      "tags": ["world-of-warcraft", "addon", "curseforge"]
+    }
+  ]
+}

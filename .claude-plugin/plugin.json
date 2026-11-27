@@ -1,0 +1,14 @@
+{
+  "name": "wow-addon",
+  "displayName": "WoW Addon Workflow",
+  "version": "1.0.0",
+  "description": "Make and publish World of Warcraft addons with Claude Code: scaffold, tests, install into the game, tag-to-release on GitHub and CurseForge, rich-text CurseForge descriptions, and the taint rules of WoW: Forever's controller UI.",
+  "author": {
+    "name": "Catmemes",
+    "url": "https://github.com/sememtac"
+  },
+  "homepage": "https://github.com/sememtac/wow-addon-skill",
+  "repository": "https://github.com/sememtac/wow-addon-skill",
+  "license": "MIT",
+  "keywords": ["world-of-warcraft", "wow", "wow-forever", "addon", "curseforge", "lua"]
+}

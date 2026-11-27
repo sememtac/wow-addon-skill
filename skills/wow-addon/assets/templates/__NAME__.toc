@@ -1,0 +1,11 @@
+## Interface: {{INTERFACE}}
+## Title: {{TITLE}}
+## Notes: {{NOTES}}
+## Author: {{AUTHOR}}
+## Version: @project-version@
+## SavedVariables: {{SV}}
+## X-License: MIT
+## X-Website: https://github.com/{{OWNER}}/{{NAME}}
+## IconTexture: Interface\AddOns\{{NAME}}\media\icon
+
+Core.lua

@@ -1,0 +1,8 @@
+package-as: {{NAME}}
+
+manual-changelog: CHANGELOG.md
+
+ignore:
+  - README.md
+  - tests
+  - media/listing
